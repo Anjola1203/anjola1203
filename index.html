@@ -1,0 +1,334 @@
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Anjola's Depot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=Fredoka:wght@600;700&display=swap">
+<meta name="description" content="Engineering portfolio of Anjolaoluwa Akingbemila, Aerospace Engineering graduate: simulation, CFD, FEA and validation.">
+</head><body>
+<style>
+/* Layout: a toy container yard. Nav on blue, one full-height stage, a crane rail on top, a heap of 3D containers below. */
+:root{
+  --sky-top:#0f74e0; --sky-mid:#1f93f2; --sky-low:#46b8ff;
+  --pale:#d7ecff; --navlink:#e6f3ff; --yellow:#ffd23f; --navy-in:#0b1736; --ink:#0a1430;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.55,0,.25,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --side:48px;
+  color-scheme:light;
+}
+@property --cx{syntax:'<length>';inherits:true;initial-value:0px}
+@property --rod{syntax:'<length>';inherits:true;initial-value:40px}
+@property --span{syntax:'<length>';inherits:true;initial-value:260px}
+@property --fl{syntax:'<length>';inherits:true;initial-value:60px}
+@property --w{syntax:'<length>';inherits:true;initial-value:240px}
+@property --h{syntax:'<length>';inherits:true;initial-value:100px}
+@property --d{syntax:'<length>';inherits:true;initial-value:96px}
+
+html,body{height:100%}
+body{
+  margin:0;overflow:hidden;font-family:var(--body);color:#fff;
+  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 55%,var(--sky-low) 100%);
+}
+.app{height:100%;display:flex;flex-direction:column;
+  padding-left:max(var(--side),env(safe-area-inset-left,0px));padding-right:max(var(--side),env(safe-area-inset-right,0px));
+  background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+  background-size:44px 44px;box-sizing:border-box}
+
+/* ---------- NAV ---------- */
+nav{height:72px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:50}
+.logo{width:112px;font-family:"Fredoka",var(--display);font-weight:700;font-size:34px;line-height:1;letter-spacing:-.01em;color:#fff;text-decoration:none;
+  text-shadow:0 3px 0 rgba(10,40,120,.25)}
+.logo span{display:inline-block;transform:translateY(-1px)}
+.links{display:flex;gap:28px}
+.links button{all:unset;cursor:pointer;font:700 15px/1 var(--body);color:var(--navlink);padding:8px 2px;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+.links button:hover,.links button[aria-current="true"]{color:#fff;border-color:var(--yellow)}
+.links button:focus-visible,.talk:focus-visible,.ctr .front:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.talk{font:700 17px/1 var(--display);color:#fff;text-decoration:none;white-space:nowrap}
+.talk:hover{color:var(--yellow)}
+
+/* ---------- STAGE ---------- */
+.stage{position:relative;flex:1;min-height:560px;overflow:hidden}
+.depot{position:absolute;left:0;top:8px;font:700 11px/1 var(--body);letter-spacing:.22em;color:var(--pale);z-index:5}
+.depot b{color:var(--yellow);font-weight:800}
+.backword{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font:700 clamp(56px,14.5vw,290px)/.8 var(--display);letter-spacing:-.04em;color:#fff;white-space:nowrap;pointer-events:none;user-select:none;z-index:1;opacity:.96}
+.pill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;font:800 11px/1 var(--body);letter-spacing:.2em;color:#fff;
+  padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);pointer-events:none}
+
+/* ---------- RAIL + CLAW ---------- */
+.rail{position:absolute;left:0;right:0;top:38px;height:16px;border-radius:8px;z-index:40;
+  background:linear-gradient(180deg,#ffffff 0%,#eef3f8 45%,#c9d3de 100%);box-shadow:0 6px 14px rgba(5,60,150,.35)}
+.rail::after{content:"";position:absolute;left:10px;right:10px;top:7px;border-top:2px dashed rgba(70,100,140,.25)}
+.claw{position:absolute;top:0;left:0;width:0;height:0;z-index:45;--cx:200px;--rod:40px;--span:260px;--fl:60px;--open:1;
+  transform:translateX(var(--cx))}
+.carriage{position:absolute;left:-34px;top:30px;width:68px;height:34px;border-radius:12px;
+  background:linear-gradient(180deg,#fff,#dde5ee);box-shadow:0 4px 10px rgba(5,50,130,.3),inset 0 -3px 0 rgba(0,0,0,.06)}
+.carriage::before,.carriage::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#7f8c9b;box-shadow:inset 0 1px 0 #cfd8e2}
+.carriage::before{left:10px}.carriage::after{right:10px}
+.rod{position:absolute;left:-5px;top:64px;width:10px;height:var(--rod);background:linear-gradient(90deg,#9aa4b0,#ffffff 45%,#c3ccd6 70%,#8a95a2)}
+.head{position:absolute;left:-36px;top:calc(64px + var(--rod));width:72px;height:34px;border-radius:12px;
+  background:linear-gradient(180deg,#ffffff,#d9e1ea);box-shadow:0 6px 12px rgba(5,50,130,.3),inset 0 -3px 0 rgba(0,0,0,.06)}
+.finger{position:absolute;top:calc(64px + var(--rod) + 13px);width:calc(var(--span) / 2);height:calc(var(--fl) + 10px)}
+.finger::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;border-radius:6px;background:linear-gradient(180deg,#fff,#d3dce6);box-shadow:0 3px 6px rgba(5,50,130,.28)}
+.finger::after{content:"";position:absolute;top:0;width:12px;height:100%;border-radius:6px 6px 7px 7px;background:linear-gradient(90deg,#cbd5df,#ffffff 40%,#d5dee8);box-shadow:0 4px 8px rgba(5,50,130,.3)}
+.finger.l{right:0;transform-origin:100% 5px;transform:rotate(calc(var(--open) * 16deg))}
+.finger.l::after{left:0}
+.finger.r{left:0;transform-origin:0 5px;transform:rotate(calc(var(--open) * -16deg))}
+.finger.r::after{right:0}
+.claw.fingers-moving .finger{transition:transform .24s var(--spring)}
+
+/* ---------- CONTAINERS ---------- */
+.ctr{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;--lift:0px;--rx:-14deg;--ry:-20deg;--rz:0deg;
+  transform:perspective(1500px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+  --c:#e5322d;--k:#a91f1b;z-index:10}
+.ctr:not(.held):hover,.ctr:not(.held):focus-within{--lift:-10px}
+.face{position:absolute;left:0;top:0;box-sizing:border-box;backface-visibility:visible}
+.rib{background-color:var(--c);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 2px,rgba(255,255,255,0) 2px 5px,rgba(0,0,0,.14) 5px 7px,rgba(0,0,0,0) 7px 11px);
+  border:1px solid var(--k)}
+.f-back{width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform:rotateY(180deg) translateZ(calc(var(--d) / 2))}
+.f-top{width:var(--w);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--w) / -2);transform:rotateX(90deg) translateZ(calc(var(--h) / 2));filter:brightness(1.12)}
+.f-bot{width:var(--w);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--w) / -2);transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));filter:brightness(.7)}
+.f-end{width:var(--d);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--d) / -2);background-color:var(--k);
+  background-image:linear-gradient(90deg,transparent calc(50% - 1.5px),rgba(0,0,0,.35) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 2px,transparent 2px 6px,rgba(0,0,0,.12) 6px 8px,transparent 8px 12px);border:1px solid rgba(0,0,0,.3)}
+.f-l{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
+.f-r{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
+.inside{width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform:translateZ(calc(var(--d) / -2 + 1px));
+  background-color:var(--navy-in);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px);
+  border:1px solid #050b1c;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  font-size:calc(var(--w) * var(--fs, .026));color:#dfe7f5}
+.inside .content{width:86%;opacity:0;transition:opacity .45s ease .15s}
+.ctr.open .inside .content{opacity:1}
+.front{all:unset;position:absolute;left:0;top:0;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  transform:translateZ(calc(var(--d) / 2));transform-style:preserve-3d;cursor:pointer}
+.ctr.held .front{cursor:default;pointer-events:none}
+.door{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;transition:transform .45s var(--ease)}
+.door.l{left:0;transform-origin:0 50%}
+.door.r{right:0;transform-origin:100% 50%}
+.ctr.open .door{transition:transform .75s var(--spring)}
+.ctr.open .door.l{transform:rotateY(-122deg)}
+.ctr.open .door.r{transform:rotateY(122deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-sizing:border-box}
+.side.in{transform:rotateY(180deg);background-color:var(--k);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,transparent 3px 9px);border:1px solid rgba(0,0,0,.35)}
+.door.l .side.out{border-right:2px solid var(--k)}
+.door.r .side.out{border-left:2px solid var(--k)}
+.lab{position:absolute;top:8%;width:200%;padding-left:7%;box-sizing:border-box;font:700 calc(var(--h) * var(--lf, .28))/.84 var(--display);
+  text-transform:uppercase;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(0,0,0,.18);pointer-events:none}
+.door.l .lab{left:0}
+.door.r .lab{left:-100%}
+.tag{position:absolute;right:8%;bottom:9%;font:800 calc(var(--h) * .085)/1 var(--body);letter-spacing:.18em;color:rgba(255,255,255,.92)}
+.ctr .front:focus-visible{outline-offset:-6px}
+
+/* inside content */
+.kick{font:800 .62em/1 var(--body);letter-spacing:.2em;color:var(--c);margin-bottom:.9em;filter:brightness(1.35)}
+.ctr h2{font:700 2.05em/1 var(--display);letter-spacing:-.02em;color:#fff;margin:0 0 .5em;text-wrap:balance;outline:none}
+.ctr h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--c);filter:brightness(1.35);letter-spacing:0}
+.ctr p{margin:0;font-size:.9em;line-height:1.45;color:#cfd8e8;max-width:44em}
+.ctr ul{list-style:none;margin:0;padding:0;display:grid;gap:.42em;font-size:.86em}
+.ctr li{display:grid;grid-template-columns:auto 1fr;column-gap:.7em;align-items:baseline;line-height:1.3;color:#cfd8e8}
+.ctr li b{color:#fff;font-weight:700}
+.ctr li i{font-style:normal;color:var(--c);filter:brightness(1.4);font-weight:800;font-size:.85em;letter-spacing:.08em}
+.chips{display:flex;flex-wrap:wrap;gap:.45em}
+.chip{font:700 .8em/1 var(--body);padding:.55em .9em;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.06)}
+.ctr .more{display:inline-block;margin-top:.9em;font:800 .8em/1 var(--body);color:var(--yellow);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.15em}
+.ctr li a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.ctr li a:hover,.ctr .more:hover{color:var(--yellow)}
+.links a{font:700 15px/1 var(--body);color:var(--yellow);text-decoration:none;padding:8px 2px}
+.mail{display:inline-block;margin-top:.9em;font:800 .86em/1 var(--body);color:#fff;background:var(--c);padding:.75em 1.15em;border-radius:999px;text-decoration:none;user-select:all}
+.mail:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.note{font-size:.72em;color:#93a3c0;margin-top:.7em}
+
+@media (max-width:700px){
+  :root{--side:14px}
+  nav{height:auto;flex-wrap:wrap;padding-block:12px 4px;row-gap:6px}
+  .logo{width:92px;font-size:28px}
+  .links{order:3;width:100%;justify-content:center;gap:22px}
+  .depot,.pill{display:none}
+  .stage{min-height:520px}
+  .rail{top:20px}
+  .claw{top:-18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+
+<div class="app">
+  <nav aria-label="Main">
+    <a class="logo" href="#" aria-label="Anjola, home" id="logo"><span>anjola</span></a>
+    <div class="links">
+      <button type="button" data-go="1" id="nav-work">Work</button>
+      <button type="button" data-go="2" id="nav-about">About</button>
+      <button type="button" data-go="3" id="nav-process">Process</button>
+      <button type="button" data-go="6" id="nav-contact">Contact</button>
+      <a href="story.html">Case studies ↗</a>
+    </div>
+    <a class="talk" href="mailto:anjieakingbemila@gmail.com">Let's Talk ↗</a>
+  </nav>
+
+  <main class="stage" id="stage">
+    <div class="depot">ANJOLA'S DEPOT · <b>7 CONTAINERS</b> · 2026</div>
+    <div class="backword" aria-hidden="true">PORTFOLIO</div>
+    <div class="rail" aria-hidden="true"></div>
+    <div class="claw" id="claw" aria-hidden="true">
+      <div class="carriage"></div><div class="rod"></div>
+      <div class="finger l"></div><div class="finger r"></div>
+      <div class="head"></div>
+    </div>
+    <div id="pile"></div>
+    <div class="pill" aria-hidden="true">PICK A CONTAINER ↓</div>
+  </main>
+</div>
+
+<script>
+(function(){
+const DATA=[
+ {c:'#e5322d',k:'#a91f1b',label:['PORT','FOLIO'],tag:'ANJOLA',aria:'Portfolio: introduction',
+  html:`<div class="kick">01 / HELLO</div><h2 tabindex="-1">Hi, I'm <em>Anjola</em>.</h2>
+  <p>Final year Aerospace Engineering student in Sheffield, on track for a First, with twelve months as an Engineering Analyst at the UK Atomic Energy Authority. I build things, then check whether they really work. Every container in the pile holds a piece of that.</p><a class="more" href="story.html">Read the full story and case studies ↗</a>`},
+ {c:'#f26a1f',k:'#b84a10',label:['THE','WORK'],tag:'02',aria:'Selected work',
+  html:`<div class="kick">02 / SELECTED WORK</div><h2 tabindex="-1">The <em>work</em>.</h2>
+  <ul>
+   <li><i>01</i><span><a href="fujuken.html"><b>FUJUKEN rig ↗</b></a> · a simulation tested against a real copper plate, within about 8%</span></li>
+   <li><i>02</i><span><a href="gearbox.html"><b>PW1100G gearbox ↗</b></a> · a 3:1 epicyclic design: calcs, CAD and the drawing</span></li>
+   <li><i>03</i><span><a href="models.html"><b>It ran. Was it right? ↗</b></a> · fusion blanket loads, and a week of work cut to hours</span></li>
+   <li><i>04</i><span><a href="heated-rod.html"><b>Hand calcs versus the mesh ↗</b></a> · CFD and FEA checked against analytics</span></li>
+  </ul>`},
+ {c:'#1d55d8',k:'#123a9c',label:['ABOUT','ME'],tag:'03',aria:'About me',
+  html:`<div class="kick">03 / ABOUT ME</div><h2 tabindex="-1">A little <em>about</em> me.</h2>
+  <p>I moved to the UK a few years ago and built my own community here. I co-founded Hallam Rocketry Club, which grew from 11 founders to around 40 members, and I tutor maths and physics. I read and learn something new every day, and I'm working towards Chartered Engineer status.</p><a class="more" href="story.html">How I got here ↗</a>`},
+ {c:'#f6b919',k:'#c08a0a',label:['PRO','CESS'],tag:'04',aria:'My process',
+  html:`<div class="kick">04 / PROCESS</div><h2 tabindex="-1">How I <em>build</em>.</h2>
+  <ul>
+   <li><i>01</i><span><b>Calculate</b> · hand calcs and free-body diagrams before any software</span></li>
+   <li><i>02</i><span><b>Model and make</b> · simulate it, CAD it, print it, build the rig</span></li>
+   <li><i>03</i><span><b>Measure</b> · test it and be honest about the gap</span></li>
+  </ul>`},
+ {c:'#97a1ad',k:'#6c7682',label:['TOOL','KIT'],tag:'05',aria:'Toolkit',
+  html:`<div class="kick">05 / TOOLKIT</div><h2 tabindex="-1">What's in the <em>box</em>.</h2>
+  <div class="chips"><span class="chip">ANSYS</span><span class="chip">COMSOL</span><span class="chip">SolidWorks</span><span class="chip">FreeCAD</span><span class="chip">Python</span><span class="chip">MATLAB</span><span class="chip">3D printing</span><span class="chip">Image correlation</span><span class="chip">Arduino</span><span class="chip">Git</span></div>`},
+ {c:'#e5322d',k:'#a91f1b',label:['WHAT','I DO'],tag:'06',aria:'What I do',
+  html:`<div class="kick">06 / WHAT I DO</div><h2 tabindex="-1">What I <em>do</em>.</h2>
+  <div class="chips"><span class="chip">Mechanical design</span><span class="chip">FEA and CFD</span><span class="chip">Electromagnetic modelling</span><span class="chip">Test rigs</span><span class="chip">Data and machine learning</span><span class="chip">Validation</span></div>`},
+ {c:'#2546b8',k:'#172f80',label:['SAY','HELLO'],tag:'07',aria:'Say hello',
+  html:`<div class="kick">07 / SAY HELLO</div><h2 tabindex="-1">Got something worth <em>building</em>?</h2>
+  <p>A graduate role, a project, or just a question about a rig? I'm in Sheffield and available from May 2027.</p>
+  <a class="mail" href="mailto:anjieakingbemila@gmail.com">anjieakingbemila@gmail.com ↗</a>`}
+];
+const DESK=[[.48,.66,-14,-24,6],[.13,.86,-16,28,16],[.36,.90,-12,-20,-10],[.60,.88,-14,24,12],[.86,.86,-16,-30,-14],[.25,.68,-14,30,-12],[.73,.68,-14,-26,16]];
+const PHONE=[[.50,.64,-12,-18,4],[.21,.91,-14,22,12],[.50,.93,-10,-16,-8],[.80,.90,-12,20,10],[.24,.77,-14,-22,-10],[.52,.79,-12,24,-8],[.79,.76,-12,-20,12]];
+
+const stage=document.getElementById('stage'), pile=document.getElementById('pile'), claw=document.getElementById('claw');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const EASE='cubic-bezier(.55,0,.25,1)';
+let L=null, held=null, busy=false, pending=null;
+const els=[];
+
+DATA.forEach((d,i)=>{
+  const el=document.createElement('div');
+  el.className='ctr'; el.style.setProperty('--c',d.c); el.style.setProperty('--k',d.k);
+  const lab=`<div class="lab">${d.label[0]}<br>${d.label[1]}</div>`;
+  el.innerHTML=`
+   <div class="face rib f-back"></div><div class="face rib f-top"></div><div class="face rib f-bot"></div>
+   <div class="face f-end f-l"></div><div class="face f-end f-r"></div>
+   <div class="face inside"><div class="content" inert>${d.html}</div></div>
+   <button class="front" type="button" aria-label="Open container: ${d.aria}" id="ctr-${i}">
+     <div class="door l"><div class="side out rib">${lab}</div><div class="side in"></div></div>
+     <div class="door r"><div class="side out rib">${lab}<span class="tag">${d.tag}</span></div><div class="side in"></div></div>
+   </button>`;
+  el.querySelector('.front').addEventListener('click',()=>request(i));
+  pile.appendChild(el); els.push(el);
+});
+
+function layout(){
+  const W=stage.clientWidth, H=stage.clientHeight, phone=innerWidth<=700;
+  const w=phone?Math.min(170,.38*W):Math.max(200,Math.min(310,.2*W));
+  const h=phone?.6*w:.43*w, d=phone?.56*w:.4*w, g=phone?2.4:1.95;
+  const railY=phone?28:46;
+  L={W,H,phone,w,h,d,g,railY,pos:phone?PHONE:DESK};
+}
+// geometry of claw: arm line y = railY + 18 (carriage bottom offset) + rod + 17 ; we use top-of-claw origin at 0
+const ARM0=64+18; // carriage top 30 + 34 height => rod starts 64; arm at head mid (+17) ~ 64+rod+18
+function rodFor(cy,hh){return Math.max(16,(cy-hh/2-10)-ARM0-(L.phone?-18:0));}
+
+function pileState(i){
+  const p=L.pos[i];
+  return {x:p[0]*L.W,y:p[1]*L.H,w:L.w,h:L.h,d:L.d,rx:p[2],ry:p[3],rz:p[4]};
+}
+function liftState(){
+  const w=L.w*L.g,h=L.h*L.g,d=L.d*L.g;
+  const top=(L.phone?92:118);
+  return {x:L.W/2,y:Math.min(top+h/2,L.H*.52),w,h,d,rx:-7,ry:-11,rz:0};
+}
+function apply(el,s){
+  el.style.left=s.x+'px'; el.style.top=s.y+'px';
+  el.style.setProperty('--w',s.w+'px'); el.style.setProperty('--h',s.h+'px'); el.style.setProperty('--d',s.d+'px');
+  el.style.setProperty('--rx',s.rx+'deg'); el.style.setProperty('--ry',s.ry+'deg'); el.style.setProperty('--rz',s.rz+'deg');
+  el.style.setProperty('--fs',L.phone?.034:.026); el.style.setProperty('--lf',L.phone?.25:.28);
+}
+function clawTo(x,rod,span,fl){
+  claw.style.setProperty('--cx',x+'px'); claw.style.setProperty('--rod',rod+'px');
+  claw.style.setProperty('--span',span+'px'); claw.style.setProperty('--fl',fl+'px');
+}
+function trans(el,ms,props){el.style.transition=ms?props.map(p=>`${p} ${ms}ms ${EASE}`).join(','):'none';}
+const CTR_PROPS=['left','top','--w','--h','--d','--rx','--ry','--rz','transform'];
+const CLAW_PROPS=['transform','--rod','--span','--fl'];
+const T=ms=>reduce.matches?0:ms;
+const wait=ms=>new Promise(r=>setTimeout(r,T(ms)));
+function zOrder(){els.forEach((el,i)=>{el.style.zIndex=(i===held?30:10+Math.round(L.pos[i][1]*10));});}
+function setFingers(open){claw.classList.add('fingers-moving');claw.style.setProperty('--open',open?1:0);}
+
+function placeAll(){
+  els.forEach((el,i)=>{trans(el,0,CTR_PROPS);apply(el,i===held?liftState():pileState(i));});
+  trans(claw,0,CLAW_PROPS);
+  if(held!==null){const s=liftState();clawTo(s.x,rodFor(s.y,s.h),s.w*1.06,s.h*.62);}
+  else{const s=pileState(0);clawTo(s.x,40,s.w*1.06,s.h*.62);}
+  zOrder();
+}
+
+async function sequence(i){
+  if(held!==null){
+    const el=els[held], k=held;
+    el.classList.remove('open'); el.querySelector('.content').setAttribute('inert','');
+    await wait(450);
+    const s=pileState(k);
+    trans(el,T(850),CTR_PROPS); trans(claw,T(850),CLAW_PROPS);
+    apply(el,s); clawTo(s.x,rodFor(s.y,s.h),s.w*1.06,s.h*.62);
+    await wait(850);
+    setFingers(true); await wait(240);
+    held=null; zOrder();
+  }
+  const t=pileState(i);
+  trans(claw,T(750),CLAW_PROPS); setFingers(true);
+  clawTo(t.x,40,t.w*1.06,t.h*.62); await wait(750);
+  trans(claw,T(560),CLAW_PROPS); clawTo(t.x,rodFor(t.y,t.h),t.w*1.06,t.h*.62); await wait(560);
+  setFingers(false); await wait(240);
+  held=i; zOrder();
+  const el=els[i], s=liftState();
+  trans(el,T(950),CTR_PROPS); trans(claw,T(950),CLAW_PROPS);
+  apply(el,s); clawTo(s.x,rodFor(s.y,s.h),s.w*1.06,s.h*.62); await wait(950);
+  el.classList.add('open'); el.querySelector('.content').removeAttribute('inert');
+  document.querySelectorAll('.links button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.go===i)));
+  await wait(750);
+  const h2=el.querySelector('h2'); if(h2) h2.focus({preventScroll:true});
+}
+function request(i){
+  if(busy){pending=i;return;}
+  if(held===i) return;
+  busy=true;
+  sequence(i).finally(()=>{busy=false; if(pending!==null){const p=pending;pending=null;request(p);}});
+}
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>request(+b.dataset.go)));
+document.getElementById('logo').addEventListener('click',e=>{e.preventDefault();request(0);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')request(0);});
+let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();if(!busy)placeAll();},120);});
+
+layout(); placeAll();
+setTimeout(()=>request(0),500);
+})();
+</script>
+
+</body></html>

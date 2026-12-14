@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FUJUKEN Rig</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fredoka:wght@700&family=JetBrains+Mono:wght@500;600&display=swap"><link rel="stylesheet" href="site.css">
+<style>:root{--c:#e5322d;--k:#a91f1b;--t:#c4241f}</style></head>
+<body>
+<header class="mast">
+ <div class="wrap topnav"><a class="logo" href="index.html" aria-label="Anjola, back to the depot">anjola</a>
+  <nav aria-label="Pages"><ul><li><a href="story.html">Story</a></li><li><a href="fujuken.html" aria-current="page">FUJUKEN rig</a></li><li><a href="gearbox.html">Gearbox</a></li><li><a href="models.html">Models</a></li><li><a href="heated-rod.html">Heated rod</a></li><li><a href="index.html">The depot</a></li></ul></nav>
+  <a class="talk" href="mailto:anjieakingbemila@gmail.com">Let's Talk ↗</a></div>
+ <div class="wrap hero">
+  <div><div class="eyebrow">Case study 01 · <b>UKAEA</b> · 2025 to 2026</div><h1>Will the copper move where the <em>model</em> says?</h1><p class="lede">Testing an electromagnetic simulation against a deliberately simple experiment. I worked on it from the first model to the measured result.</p></div>
+  <figure class="hero-fig" style="margin-top:0"><img src="img/rig.jpg" alt="FUJUKEN validation rig"></figure>
+ </div>
+</header>
+<div class="strip" aria-hidden="true"></div>
+<dl class="facts wrap" style="padding:0"><div><dt>Agreement</dt><dd>≈8%<small>simulated vs measured displacement</small></dd></div><div><dt>Clamp versions</dt><dd>6<small>designed in FreeCAD, 3D printed</small></dd></div><div><dt>Duration</dt><dd>6 months<small>concept to validated result</small></dd></div><div><dt>Output</dt><dd>Article<small>co-authored technical article</small></dd></div></dl><main class="wrap case"><aside class="side"><h3>At a glance</h3><dl class="spec"><div><dt>Role</dt><dd>Simulation, design, procurement support, measurement</dd></div><div><dt>Partners</dt><dd>UKAEA, Japanese universities, fusion industry</dd></div><div><dt>Tools</dt><dd>COMSOL, ANSYS Maxwell, FreeCAD, 3D printing, Match ID</dd></div><div><dt>Methods</dt><dd>Analytical checks, DIC, VVUQ</dd></div></dl><h3>On this page</h3><ul class="toc"><li><a href="#question">The question</a></li><li><a href="#model">Model first</a></li><li><a href="#clamps">Six clamps</a></li><li><a href="#measure">Measure</a></li><li><a href="#result">Result</a></li><li><a href="#evidence">Evidence</a></li></ul></aside><div>
+<section class="block" id="question"><span class="num">01 · The question</span>
+<h2>Can we trust an electromagnetic <em>simulation</em>?</h2>
+<p>Fusion machines rely on electromagnetic simulations that are hard to check directly. FUJUKEN was a six-month collaboration between UKAEA, Japanese universities and fusion industry partners to test one against a deliberately simple experiment.</p>
+<p>Helmholtz coils create a known magnetic field. A copper plate carrying current sits inside it, and the Lorentz force bends the plate by a few micrometres. That is far too small to see, so we measured it with Digital Image Correlation. If the model predicts the deflection, the method can be trusted on harder problems.</p>
+<div class="figs three"><figure><img src="img/model.jpg" alt="COMSOL model with vacuum domain, coils and copper plate" loading="lazy"><figcaption><b>Fig 1.1</b><span>Model layout: vacuum domain, Helmholtz coil set and the copper plate.</span></figcaption></figure><figure><img src="img/mesh.jpg" alt="Finite element mesh of the vacuum, coils and plate" loading="lazy"><figcaption><b>Fig 1.2</b><span>Mesh of the vacuum, coils and plate.</span></figcaption></figure><figure><img src="img/flux.jpg" alt="Magnetic flux density through the coil set" loading="lazy"><figcaption><b>Fig 1.3</b><span>Predicted magnetic flux density through the coil set.</span></figcaption></figure></div>
+</section>
+<section class="block" id="model"><span class="num">02 · Model first</span>
+<h2>Modelling before we bought <em>anything</em></h2>
+<p>I built the COMSOL models that predicted the field, the current distribution, the heating and the displacement of the plate. They were not just post-processing. They checked the experiment was feasible, set safe operating limits, and were checked themselves against analytical calculations.</p>
+<div class="figs two"><figure><img src="img/current.jpg" alt="Predicted current density in the plate" loading="lazy"><figcaption><b>Fig 1.4</b><span>Predicted current through the plate.</span></figcaption></figure><figure><img src="img/deflection.jpg" alt="Predicted deflection of the copper plate" loading="lazy"><figcaption><b>Fig 1.5</b><span>Predicted plate deflection, fixed at both ends.</span></figcaption></figure></div>
+</section>
+<section class="block" id="clamps"><span class="num">03 · Design and make</span>
+<h2>Six <em>clamps</em> later</h2>
+<p>The model fixes the plate at both ends, so the clamp had to do the same in real life while leaving room to get current into the plate. I designed it in FreeCAD with bolt holes for mounting, a slot that grips the copper plate and space for the crocodile clip that carries current.</p>
+<p>3D printing let me try <strong>six versions</strong> quickly and cheaply before choosing the final one. I also worked with suppliers to source the coils under strict cost constraints.</p>
+<div class="figs two tall"><figure><img src="img/clamp.jpg" alt="3D printed plate clamp in CAD" loading="lazy"><figcaption><b>Fig 1.6</b><span>Final clamp design: bolt holes, copper slot and crocodile clip space.</span></figcaption></figure><figure><img src="img/frame.jpg" alt="Rig frame in CAD" loading="lazy"><figcaption><b>Fig 1.7</b><span>Rig frame in CAD.</span></figcaption></figure></div>
+</section>
+<section class="block" id="measure"><span class="num">04 · Measure</span>
+<h2>Measuring what you <em>cannot</em> see</h2>
+<p>The rig used two DIC cameras, LED lighting, an IR camera and a magnetic field sensor around the sample. I helped set up the DIC cameras and Match ID to capture displacements of a few micrometres.</p>
+<figure><img src="img/rig.jpg" alt="The FUJUKEN test rig with labelled cameras, coils and sensor" loading="lazy"><figcaption><b>Fig 1.8</b><span>The rig at UKAEA: Helmholtz coils, copper plate sample, DIC cameras, IR camera and field sensor.</span></figcaption></figure>
+</section>
+<section class="block" id="result"><span class="num">05 · Result</span>
+<h2>Within about <em>8%</em></h2>
+<p>Simulated and measured displacement agreed to within about 8%. Getting there meant working through alignment, measurement limits and practical constraints, each of which needed iterative refinement and careful interpretation.</p>
+<p class="quote">Seeing the experiment physically respond and comparing that back to simulation was probably the most eye-opening part of the placement.</p><div class="cite">From my UKAEA placement poster</div>
+</section>
+<section class="block" id="evidence"><span class="num">06 · Evidence</span>
+<h2>What backs this <em>up</em></h2>
+<div class="evidence"><span class="num" style="margin:0">Evidence</span><ul><li><span class="ok">Shown here</span><span>Model, mesh, field, current and deflection figures; clamp and frame CAD; photo of the rig</span></li><li><span class="req">On request</span><span>The technical article I co-authored on FUJUKEN, and my placement poster</span></li><li><span class="todo">Not public</span><span>COMSOL and Match ID project files, which belong to UKAEA</span></li></ul></div>
+</section></div></main><div class="wrap next"><a href="story.html"><span>Previous</span>My story</a><a href="gearbox.html" style="text-align:right"><span>Next</span>Twelve megawatts through three planets</a></div>
+<footer><div class="wrap"><span>Anjolaoluwa Akingbemila · Aerospace engineer · Sheffield, UK · available from May 2027</span><span><a href="mailto:anjieakingbemila@gmail.com">anjieakingbemila@gmail.com</a></span></div></footer>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Heated Rod Analysis</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fredoka:wght@700&family=JetBrains+Mono:wght@500;600&display=swap"><link rel="stylesheet" href="site.css">
+<style>:root{--c:#97a1ad;--k:#6c7682;--t:#4f5a6a}</style></head>
+<body>
+<header class="mast">
+ <div class="wrap topnav"><a class="logo" href="index.html" aria-label="Anjola, back to the depot">anjola</a>
+  <nav aria-label="Pages"><ul><li><a href="story.html">Story</a></li><li><a href="fujuken.html">FUJUKEN rig</a></li><li><a href="gearbox.html">Gearbox</a></li><li><a href="models.html">Models</a></li><li><a href="heated-rod.html" aria-current="page">Heated rod</a></li><li><a href="index.html">The depot</a></li></ul></nav>
+  <a class="talk" href="mailto:anjieakingbemila@gmail.com">Let's Talk ↗</a></div>
+ <div class="wrap hero">
+  <div><div class="eyebrow">Case study 04 · <b>Sheffield Hallam</b> · coursework · team of two</div><h1>Hand calcs versus the <em>mesh</em></h1><p class="lede">Flow and static structural analysis of a heated copper rod, with every simulated result checked against an analytical one.</p></div>
+  <figure class="hero-fig" style="margin-top:0"><img src="img/rod-stress.jpg" alt="Stress contour on the rod"></figure>
+ </div>
+</header>
+<div class="strip" aria-hidden="true"></div>
+<dl class="facts wrap" style="padding:0"><div><dt>Drag coefficient</dt><dd>1.54<small>converged by ~41,000 elements</small></dd></div><div><dt>Stress check</dt><dd>9.68%<small>FEA vs analytical maximum stress</small></dd></div><div><dt>Assessment</dt><dd>First<small>class assessment</small></dd></div><div><dt>Tools</dt><dd>3<small>ANSYS Fluent, Mechanical, MATLAB</small></dd></div></dl><main class="wrap case"><aside class="side"><h3>At a glance</h3><dl class="spec"><div><dt>My part</dt><dd>Flow analysis and static structural analysis</dd></div><div><dt>Team</dt><dd>Two students</dd></div><div><dt>Tools</dt><dd>ANSYS Fluent, ANSYS Mechanical, MATLAB</dd></div><div><dt>Module</dt><dd>Numerical Methods and Applications</dd></div></dl><h3>On this page</h3><ul class="toc"><li><a href="#setup">The setup</a></li><li><a href="#flow">Flow</a></li><li><a href="#static">Static structural</a></li><li><a href="#check">The check</a></li><li><a href="#evidence">Evidence</a></li></ul></aside><div>
+<section class="block" id="setup"><span class="num">01 · The setup</span>
+<h2>A heated copper rod in moving <em>air</em></h2>
+<p>A copper rod is heated and cooled in a small heat exchanger. Air flow loads the rod and cools it, which affects both its structural integrity and its aerodynamics. With one teammate, we simulated the experiment four ways. My parts were the <strong>flow analysis</strong> and the <strong>static structural analysis</strong>; my teammate led heat transfer and the modal analysis.</p>
+</section>
+<section class="block" id="flow"><span class="num">02 · Flow</span>
+<h2>Converged at about 41,000 <em>elements</em></h2>
+<p>In ANSYS Fluent I modelled the flow around the rod and studied pressure contours and velocity vectors. We modelled the flow as viscous and laminar, and the given Reynolds number was high for that assumption, which I flagged in the write-up. The wake still showed the two vortices behind the cylinder.</p>
+<p>I then refined the mesh and tracked the drag coefficient. It settled at <strong>1.54 by about 40,974 elements</strong>, and further refinement made negligible difference.</p>
+<figure><img src="img/rod-cfd.jpg" alt="Velocity vectors around a cylinder in ANSYS Fluent" loading="lazy"><figcaption><b>Fig 4.1</b><span>Velocity vectors around the rod, coloured by magnitude.</span></figcaption></figure>
+</section>
+<section class="block" id="static"><span class="num">03 · Static structural</span>
+<h2>Solid versus <em>hollow</em></h2>
+<p>With fixed-fixed boundary conditions I compared solid and hollow rods in ANSYS Mechanical, looking at equivalent and principal stresses and at deformation, and refined the mesh until the maximum stress stopped changing.</p>
+<div class="figs two"><figure><img src="img/rod-stress.jpg" alt="Equivalent stress contour on the rod" loading="lazy"><figcaption><b>Fig 4.2</b><span>Equivalent stress on the solid rod.</span></figcaption></figure><figure><img src="img/rod-deform.jpg" alt="Deformation contour of the rod" loading="lazy"><figcaption><b>Fig 4.3</b><span>Deformation of the rod under load.</span></figcaption></figure></div>
+</section>
+<section class="block" id="check"><span class="num">04 · The check</span>
+<h2>Hand calcs versus the <em>mesh</em></h2>
+<p>I wrote the analytical beam solution in MATLAB and compared it with the FEA. The simulated maximum stress was <strong>451,500 Pa against 499,876 Pa analytically, a 9.68% difference</strong>. Deflection disagreed by more. The analytical model assumes uniform material properties and idealised supports, and the FEA includes the real geometry and mesh effects, so the two answer slightly different questions.</p>
+<figure><img src="img/rod-matlab.jpg" alt="MATLAB script for the analytical stress and displacement" loading="lazy"><figcaption><b>Fig 4.4</b><span>MATLAB analytical calculation of maximum displacement and stress.</span></figcaption></figure>
+</section>
+<section class="block" id="evidence"><span class="num">05 · Evidence</span>
+<h2>What backs this <em>up</em></h2>
+<div class="evidence"><span class="num" style="margin:0">Evidence</span><ul><li><span class="ok">Shown here</span><span>CFD velocity field, stress and deformation contours, MATLAB analytical check</span></li><li><span class="req">On request</span><span>The assessed presentation (first-class)</span></li><li><span class="todo">Planned</span><span>MATLAB scripts and the mesh study on GitHub</span></li></ul></div>
+</section></div></main><div class="wrap next"><a href="models.html"><span>Previous</span>It ran. Was it right?</a><a href="story.html" style="text-align:right"><span>Next</span>Back to my story</a></div>
+<footer><div class="wrap"><span>Anjolaoluwa Akingbemila · Aerospace engineer · Sheffield, UK · available from May 2027</span><span><a href="mailto:anjieakingbemila@gmail.com">anjieakingbemila@gmail.com</a></span></div></footer>
+</body></html>

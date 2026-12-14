@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PW1100G Gearbox</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fredoka:wght@700&family=JetBrains+Mono:wght@500;600&display=swap"><link rel="stylesheet" href="site.css">
+<style>:root{--c:#f6b919;--k:#c08a0a;--t:#a26f00}</style></head>
+<body>
+<header class="mast">
+ <div class="wrap topnav"><a class="logo" href="index.html" aria-label="Anjola, back to the depot">anjola</a>
+  <nav aria-label="Pages"><ul><li><a href="story.html">Story</a></li><li><a href="fujuken.html">FUJUKEN rig</a></li><li><a href="gearbox.html" aria-current="page">Gearbox</a></li><li><a href="models.html">Models</a></li><li><a href="heated-rod.html">Heated rod</a></li><li><a href="index.html">The depot</a></li></ul></nav>
+  <a class="talk" href="mailto:anjieakingbemila@gmail.com">Let's Talk ↗</a></div>
+ <div class="wrap hero">
+  <div><div class="eyebrow">Case study 02 · <b>Sheffield Hallam</b> · second year · team of three</div><h1>Twelve megawatts through three <em>planets</em></h1><p class="lede">A 3:1 single-stage epicyclic gearbox for the PW1100G geared turbofan, from hand calculations and sketches to a full engineering drawing.</p></div>
+  <figure class="hero-fig" style="margin-top:0"><img src="img/g-explode.jpg" alt="Exploded gearbox assembly"></figure>
+ </div>
+</header>
+<div class="strip" aria-hidden="true"></div>
+<dl class="facts wrap" style="padding:0"><div><dt>Ratio</dt><dd>3 : 1<small>sun input, carrier output, ring fixed</small></dd></div><div><dt>Power</dt><dd>12 MW<small>at 15,000 rpm input</small></dd></div><div><dt>Input torque</dt><dd>≈7.6 kN·m<small>from T = P/ω</small></dd></div><div><dt>Redesign</dt><dd>30 : 15 : 60<small>from 60 : 30 : 120, same ratio</small></dd></div></dl><main class="wrap case"><aside class="side"><h3>At a glance</h3><dl class="spec"><div><dt>My part</dt><dd>Torque, gear and shaft calcs; CAD and drawings; redesign</dd></div><div><dt>Team</dt><dd>Three students</dd></div><div><dt>Tools</dt><dd>Hand calculations, SolidWorks</dd></div><div><dt>References</dt><dd>AGMA 2001-D04, ISO 6336-1, ISO 281, Shigley</dd></div></dl><h3>On this page</h3><ul class="toc"><li><a href="#brief">The brief</a></li><li><a href="#numbers">The numbers</a></li><li><a href="#sketch">Sketch to section</a></li><li><a href="#redesign">Redesign</a></li><li><a href="#drawing">The drawing</a></li><li><a href="#evidence">Evidence</a></li></ul></aside><div>
+<section class="block" id="brief"><span class="num">01 · The brief</span>
+<h2>Why a geared <em>turbofan</em> needs one</h2>
+<p>The Pratt &amp; Whitney PW1100G uses a 3:1 epicyclic gearbox so the fan and the low pressure turbine can each run at their best speed, which improves fuel efficiency and reduces noise. In a team of three we designed a single-stage version. My part was the torque, gear and shaft calculations, the CAD and drawings, and the redesign.</p>
+<p>An epicyclic layout puts a sun gear, three planets and a fixed ring around one axis. The load is shared between the planets, which keeps the gearbox compact for the torque it carries.</p>
+<div class="figs two"><figure><img src="img/g-flow.jpg" alt="Hand sketch of power flow through a single-stage epicyclic gear" loading="lazy"><figcaption><b>Fig 2.1</b><span>My first sketch of the power path: 15,000 rpm in on the sun gear shaft, 5,000 rpm out on the planet carrier.</span></figcaption></figure><figure><img src="img/g-planet.jpg" alt="CAD of sun, planet and ring gears" loading="lazy" style="height:260px;object-fit:contain"><figcaption><b>Fig 2.2</b><span>Sun, three planets and the ring gear in CAD.</span></figcaption></figure></div>
+</section>
+<section class="block" id="numbers"><span class="num">02 · The numbers</span>
+<h2>Twelve megawatts through three <em>planets</em></h2>
+<p>Inputs from PW1100G data: 15,000 rpm in, 5,000 rpm out, 12 MW of power and 107 to 147 kN of thrust.</p>
+<div class="eq">
+<div><span>ratio, ring fixed   </span> i = 1 + Z_ring / Z_sun = 1 + 120/60 = 3</div>
+<div><span>teeth must fit      </span> Z_ring = Z_sun + 2·Z_planet → 120 = 60 + 2(30)</div>
+<div><span>input torque        </span> T = P/ω = 12×10⁶ / (15000 × 2π/60) ≈ 7.6 kN·m</div>
+<div><span>output torque       </span> T_out = 3 × T_in ≈ 22.9 kN·m  (ideal, no losses)</div>
+<div><span>shafts              </span> τ = 16T / πd³, checked in shear; bearing loads from the free-body diagrams</div>
+</div>
+<p>The output connects through an interference fit, which transfers torque without backlash or slip and removes weak points that could start fatigue cracks.</p>
+</section>
+<section class="block" id="sketch"><span class="num">03 · Sketch to section</span>
+<h2>Drawn by hand <em>first</em></h2>
+<p>Before any CAD, I dimensioned a section through the gearbox by hand and drew free-body diagrams for the shaft reactions. Together they set the shaft diameters, about 800 mm of total shaft length, and the bearing positions.</p>
+<figure><img src="img/g-sketch.jpg" alt="Hand dimensioned section through the gearbox" loading="lazy"><figcaption><b>Fig 2.3</b><span>Hand-dimensioned section through the gearbox, before CAD.</span></figcaption></figure>
+<div class="figs two"><figure><img src="img/g-fbd.jpg" alt="Free body diagrams of shaft reactions" loading="lazy"><figcaption><b>Fig 2.4</b><span>Free-body diagrams for the reactions on each shaft.</span></figcaption></figure><figure><img src="img/g-press.jpg" alt="Bearing press fit on the shaft" loading="lazy"><figcaption><b>Fig 2.5</b><span>Bearing press fit on the shaft.</span></figcaption></figure></div>
+</section>
+<section class="block" id="redesign"><span class="num">04 · Redesign</span>
+<h2>Half the teeth, same <em>ratio</em></h2>
+<p>Our first design, 60:30:120 teeth, worked but was bulky. Halving every gear to <strong>30:15:60</strong> keeps the 3:1 ratio, because 1 + 60/30 is still 3, and the teeth still fit, because 60 = 30 + 2(15). It came out smaller, lighter and cheaper to make.</p>
+<p>Modelling it in CAD then showed two things the hand calculations had not. The shafts were slightly misaligned, so we lengthened Shaft 2. And there was not enough room for the original bearings, so we changed the bearing layout.</p>
+<figure><img src="img/g-explode.jpg" alt="Exploded assembly of the gearbox" loading="lazy"><figcaption><b>Fig 2.6</b><span>Exploded assembly: casing, ring gear, planets and carrier.</span></figcaption></figure>
+</section>
+<section class="block" id="drawing"><span class="num">05 · The drawing</span>
+<h2>The general <em>arrangement</em></h2>
+<p>The final drawing carries section and detail views, a bill of materials, press-fit grooves for the bearings, two bearings at each end of the planet gears and a 5 mm total assembly clearance.</p>
+<figure><img src="img/g-drawing.jpg" alt="General arrangement engineering drawing of the gearbox" loading="lazy"><figcaption><b>Fig 2.7</b><span>General arrangement drawing, produced in SolidWorks.</span></figcaption></figure>
+</section>
+<section class="block" id="evidence"><span class="num">06 · Evidence</span>
+<h2>What backs this <em>up</em></h2>
+<div class="evidence"><span class="num" style="margin:0">Evidence</span><ul><li><span class="ok">Shown here</span><span>Hand sketches, free-body diagrams, CAD, exploded assembly and the general arrangement drawing</span></li><li><span class="req">On request</span><span>The team poster and full calculations</span></li><li><span class="todo">Credit</span><span>Bearing selection, materials and casing were my teammates' parts of the project</span></li></ul></div>
+</section></div></main><div class="wrap next"><a href="fujuken.html"><span>Previous</span>Will the copper move?</a><a href="models.html" style="text-align:right"><span>Next</span>It ran. Was it right?</a></div>
+<footer><div class="wrap"><span>Anjolaoluwa Akingbemila · Aerospace engineer · Sheffield, UK · available from May 2027</span><span><a href="mailto:anjieakingbemila@gmail.com">anjieakingbemila@gmail.com</a></span></div></footer>
+</body></html>

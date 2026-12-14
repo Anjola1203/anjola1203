@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>It Ran. Was It Right?</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fredoka:wght@700&family=JetBrains+Mono:wght@500;600&display=swap"><link rel="stylesheet" href="site.css">
+<style>:root{--c:#1d55d8;--k:#123a9c;--t:#1d55d8}</style></head>
+<body>
+<header class="mast">
+ <div class="wrap topnav"><a class="logo" href="index.html" aria-label="Anjola, back to the depot">anjola</a>
+  <nav aria-label="Pages"><ul><li><a href="story.html">Story</a></li><li><a href="fujuken.html">FUJUKEN rig</a></li><li><a href="gearbox.html">Gearbox</a></li><li><a href="models.html" aria-current="page">Models</a></li><li><a href="heated-rod.html">Heated rod</a></li><li><a href="index.html">The depot</a></li></ul></nav>
+  <a class="talk" href="mailto:anjieakingbemila@gmail.com">Let's Talk ↗</a></div>
+ <div class="wrap hero">
+  <div><div class="eyebrow">Case study 03 · <b>UKAEA</b> · fusion blanket and digiLab</div><h1>It ran. Was it <em>right</em>?</h1><p class="lede">Two pieces of placement work where the software gave me an answer, and the real job was finding out whether to believe it.</p></div>
+  <figure class="hero-fig" style="margin-top:0"><img src="img/blanket-simplify.jpg" alt="Simplified fusion blanket geometry"></figure>
+ </div>
+</header>
+<div class="strip" aria-hidden="true"></div>
+<dl class="facts wrap" style="padding:0"><div><dt>Preprocessing</dt><dd>1 wk → 3–4 h<small>after my Python pipeline</small></dd></div><div><dt>Methods</dt><dd>PCA · GP<small>and dynamic reduced-order models</small></dd></div><div><dt>Presentations</dt><dd>7<small>on placement, incl. a forum talk</small></dd></div><div><dt>Forum Q&A</dt><dd>20 min<small>led on the team's behalf</small></dd></div></dl><main class="wrap case"><aside class="side"><h3>At a glance</h3><dl class="spec"><div><dt>Role</dt><dd>Engineering Analyst, placement</dd></div><div><dt>With</dt><dd>Two digiLab engineers</dd></div><div><dt>Tools</dt><dd>ANSYS Mechanical, Twin Builder, Python (NumPy, SciPy, Pandas), Linux, Git</dd></div><div><dt>Methods</dt><dd>RPM/RPA, PCA, Gaussian Processes, FMU, UQ</dd></div></dl><h3>On this page</h3><ul class="toc"><li><a href="#blanket">Blanket loads</a></li><li><a href="#rom">A model that broke</a></li><li><a href="#qa">Testing the tools</a></li><li><a href="#evidence">Evidence</a></li></ul></aside><div>
+<section class="block" id="blanket"><span class="num">01 · Fusion blanket loads</span>
+<h2>When the answer kept <em>changing</em></h2>
+<p>My first project was generating electromagnetic loads on fusion blanket modules during a plasma disruption, a safety-critical load case, and passing them to ANSYS Mechanical as structural inputs. I used RPM and RPA tools to simplify the complex geometry into something the solver could handle.</p>
+<figure><img src="img/blanket-simplify.jpg" alt="Blanket geometry being simplified in stages" loading="lazy"><figcaption><b>Fig 3.1</b><span>Simplifying the blanket geometry for the load tools.</span></figcaption></figure>
+<p style="margin-top:22px">The results were not stable in the way I expected. Changing how the blanket was segmented, or how conductivity was treated, produced completely different load distributions. So I stopped chasing one answer and tested the assumptions on purpose, using frequency sweeps to understand the trends.</p>
+<div class="figs four tall"><figure><img src="img/blanket-load.jpg" alt="Load case on a blanket segment" loading="lazy"><figcaption><b>Fig 3.2</b><span>Load case, lower segment.</span></figcaption></figure><figure><img src="img/blanket-b.jpg" alt="Load case on a blanket segment" loading="lazy"><figcaption><b>Fig 3.3</b><span>Load case, mid segment.</span></figcaption></figure><figure><img src="img/blanket-c.jpg" alt="Load case on a blanket segment" loading="lazy"><figcaption><b>Fig 3.4</b><span>Load case, upper segment.</span></figcaption></figure><figure><img src="img/blanket-stress.jpg" alt="Structural response of the blanket" loading="lazy"><figcaption><b>Fig 3.5</b><span>Structural response in ANSYS Mechanical.</span></figcaption></figure></div>
+</section>
+<section class="block" id="rom"><span class="num">02 · A model that broke early</span>
+<h2>Unstable in the first <em>timesteps</em></h2>
+<p>With digiLab I built a dynamic reduced-order model in ANSYS Twin Builder from transient finite element data. It became unstable almost immediately, at the early timesteps. Instead of tuning it until it looked right, I went back to the data and found that inconsistent initial conditions in the dataset were driving the behaviour.</p>
+<p>That meant taking control of the whole workflow: cleaning and restructuring the datasets, reducing their dimensionality with PCA, and moving into Python (NumPy, SciPy, Pandas) when the frontend tools reached their limits. The pipeline I built cut data preprocessing from <strong>about a week to 3 to 4 hours</strong>.</p>
+<figure><img src="img/digilab.jpg" alt="Model workflow on digiLab's uncertainty engine" loading="lazy"><figcaption><b>Fig 3.6</b><span>Initial model workflow on digiLab's uncertainty engine.</span></figcaption></figure>
+</section>
+<section class="block" id="qa"><span class="num">03 · Testing the tools</span>
+<h2>Does it run, and can you <em>trust</em> it?</h2>
+<p>Alongside two digiLab engineers I tested transient reduced-order model and FMU digital twin capability in Linux and Git. I compared reduced-order models, PCA and Gaussian Process machine learning, and checked not only whether workflows ran, but whether their outputs were reproducible and fit for engineering decisions. I presented this work on the team's behalf at the UKAEA Engineering Analysis Forum and led 20 minutes of technical questions.</p>
+<p class="quote">Model behaviour is driven as much by data quality and consistency as by the modelling method itself.</p><div class="cite">From my UKAEA placement poster</div>
+</section>
+<section class="block" id="evidence"><span class="num">04 · Evidence</span>
+<h2>What backs this <em>up</em></h2>
+<div class="evidence"><span class="num" style="margin:0">Evidence</span><ul><li><span class="ok">Shown here</span><span>Blanket geometry, load cases and structural response; the digiLab workflow</span></li><li><span class="req">On request</span><span>Placement poster and Engineering Analysis Forum slides</span></li><li><span class="todo">Not public</span><span>The pipeline code and datasets, which belong to UKAEA</span></li><li><span class="todo">Planned</span><span>A public reimplementation of the preprocessing and PCA workflow on open data</span></li></ul></div>
+</section></div></main><div class="wrap next"><a href="gearbox.html"><span>Previous</span>Twelve megawatts through three planets</a><a href="heated-rod.html" style="text-align:right"><span>Next</span>Hand calcs versus the mesh</a></div>
+<footer><div class="wrap"><span>Anjolaoluwa Akingbemila · Aerospace engineer · Sheffield, UK · available from May 2027</span><span><a href="mailto:anjieakingbemila@gmail.com">anjieakingbemila@gmail.com</a></span></div></footer>
+</body></html>

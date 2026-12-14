@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anjola's Story</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fredoka:wght@700&family=JetBrains+Mono:wght@500;600&display=swap"><link rel="stylesheet" href="site.css">
+<style>:root{--c:#0f74e0;--k:#0a52a8;--t:#0f74e0}</style></head>
+<body>
+<header class="mast">
+ <div class="wrap topnav"><a class="logo" href="index.html" aria-label="Anjola, back to the depot">anjola</a>
+  <nav aria-label="Pages"><ul><li><a href="story.html" aria-current="page">Story</a></li><li><a href="fujuken.html">FUJUKEN rig</a></li><li><a href="gearbox.html">Gearbox</a></li><li><a href="models.html">Models</a></li><li><a href="heated-rod.html">Heated rod</a></li><li><a href="index.html">The depot</a></li></ul></nav>
+  <a class="talk" href="mailto:anjieakingbemila@gmail.com">Let's Talk ↗</a></div>
+ <div class="wrap hero">
+  <div><div class="eyebrow">Anjolaoluwa Akingbemila · <b>Aerospace engineer</b> · Sheffield</div><h1>I build things, then find out if the model was <em>right</em>.</h1><p class="lede">Final year Aerospace Engineering student, on track for a First, with twelve months as an Engineering Analyst at the UK Atomic Energy Authority. I design, simulate and test, and I care most about the gap between the model and the measurement.</p></div>
+  <figure class="hero-fig" style="margin-top:0"><img src="img/rig.jpg" alt="FUJUKEN validation rig"></figure>
+ </div>
+</header>
+<div class="strip" aria-hidden="true"></div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.ccard{display:grid;grid-template-rows:220px auto;background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s;border-top:8px solid var(--c)}
+.ccard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,40,100,.12)}
+.ccard img{width:100%;height:220px;object-fit:cover;object-position:center;border-bottom:1px solid var(--rule)}
+.ccard div{padding:18px 20px 22px}
+.ccard span{font:600 12px/1 var(--mono);color:var(--faint)}
+.ccard b{display:block;font:700 24px/1.1 var(--display);letter-spacing:-.02em;margin:8px 0 8px}
+.ccard p{margin:0;color:var(--mid);font-size:15px}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:56em}
+.path li{display:grid;grid-template-columns:170px 1fr;column-gap:24px;padding:18px 0;border-top:1px solid var(--rule)}
+.path li:last-child{border-bottom:1px solid var(--rule)}
+.path span{font:600 13px/1.6 var(--mono);color:var(--blue);grid-row:span 2}
+.path b{font:700 20px/1.2 var(--display);letter-spacing:-.01em}
+.path p{margin:4px 0 0;color:var(--mid)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{font:700 14px/1 var(--body);padding:11px 16px;border-radius:999px;background:#fff;border:1px solid var(--rule)}
+.sec{padding-block:64px;border-bottom:1px solid var(--rule)}
+.sec h2{font:700 clamp(30px,3.4vw,46px)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 10px}
+.sec h2 em{font:italic 400 1.05em/1 var(--serif);color:var(--blue)}
+.sec .intro{color:var(--mid);max-width:44em;margin:0 0 28px;font-size:17px}
+@media (max-width:760px){.cards{grid-template-columns:1fr}.path li{grid-template-columns:1fr}.path span{grid-row:auto}}
+</style>
+<main>
+<div class="wrap sec"><h2>Four projects, each with its <em>evidence</em></h2><p class="intro">Every claim on these pages points to a figure, a number or a document. Each case study ends with what backs it up and what is available on request.</p><div class="cards"><a class="ccard" href="fujuken.html" style="--c:#e5322d"><img src="img/rig.jpg" alt="" loading="lazy"><div><span>01 · UKAEA</span><b>Will the copper move where the model says?</b><p>Simulation against a real rig, within about 8%.</p></div></a><a class="ccard" href="gearbox.html" style="--c:#f6b919"><img src="img/g-explode.jpg" alt="" loading="lazy"><div><span>02 · Coursework</span><b>Twelve megawatts through three planets</b><p>Calcs, sketches, CAD and a full drawing of a 3:1 gearbox.</p></div></a><a class="ccard" href="models.html" style="--c:#1d55d8"><img src="img/blanket-simplify.jpg" alt="" loading="lazy"><div><span>03 · UKAEA</span><b>It ran. Was it right?</b><p>Unstable loads, a broken model, and a week of work cut to hours.</p></div></a><a class="ccard" href="heated-rod.html" style="--c:#97a1ad"><img src="img/rod-cfd.jpg" alt="" loading="lazy"><div><span>04 · Coursework</span><b>Hand calcs versus the mesh</b><p>Every simulated result checked against an analytical one.</p></div></a></div></div>
+<div class="wrap sec"><h2>How I got <em>here</em></h2><p class="intro">I started in aerospace, got hooked on computational modelling, then met the hard part at UKAEA: proving a simulation matches reality. That led me to uncertainty and digital twins, which my final year project now takes further.</p><ol class="path"><li><span>2023</span><b>Aerospace Engineering begins</b><p>BEng (Hons) at Sheffield Hallam, IMechE accredited. Now on track for First Class Honours.</p></li><li><span>2024</span><b>Co-founded Hallam Rocketry Club</b><p>One of 11 founders; around 40 members today. Arduino electronics for UKSEDS preparation.</p></li><li><span>2024 to 2025</span><b>Design and numerical methods</b><p>A 3:1 gearbox for a geared turbofan, and a first-class flow and structural analysis checked against hand calculations.</p></li><li><span>Jul 2025 to Jul 2026</span><b>Engineering Analyst, UKAEA</b><p>Fusion blanket loads, a reduced-order model with digiLab, and the FUJUKEN validation rig. Seven technical presentations and a co-authored article.</p></li><li><span>2026 to 2027</span><b>Final year: a digital twin</b><p>A self-proposed digital twin of an adaptive aerodynamic device, combining design of experiments, CFD, surrogate models and validation.</p></li><li><span>2027</span><b>Next</b><p>A graduate role where I can design, model and test real hardware, and keep working towards Chartered Engineer status.</p></li></ol></div>
+<div class="wrap sec"><h2>Where this <em>leads</em></h2><p class="intro">Design, simulation and validation travel well. These are the fields where I want to put them to work.</p><div class="chips"><span>Aerospace</span><span>Fusion</span><span>Automotive and motorsport</span><span>Energy and Net Zero</span><span>Engineering consultancy</span><span>Advanced manufacturing</span><span>Computational research</span></div></div>
+<div class="wrap sec" style="border-bottom:0"><h2>Say <em>hello</em></h2><p class="intro">I'm in Sheffield and available from May 2027. Reports, the placement poster and coursework are available on request.</p><p style="font:700 22px/1.3 var(--display)"><a href="mailto:anjieakingbemila@gmail.com">anjieakingbemila@gmail.com</a></p></div>
+</main>
+<footer><div class="wrap"><span>Anjolaoluwa Akingbemila · Aerospace engineer · Sheffield, UK · available from May 2027</span><span><a href="mailto:anjieakingbemila@gmail.com">anjieakingbemila@gmail.com</a></span></div></footer>
+</body></html>
